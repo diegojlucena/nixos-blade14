@@ -49,8 +49,15 @@
   };
   programs.fish.enable = true;
 
+
   security.polkit.enable = true;
   security.rtkit.enable = true;
+
+  programs.localsend = {
+    enable = true;
+    openFirewall = true;
+  };
+
 
   services.openssh = {
     enable = true;
@@ -90,6 +97,7 @@
     usbutils
     vim
     wget
+    neovim
   ];
 
   home-manager = {

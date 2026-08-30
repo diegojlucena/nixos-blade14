@@ -30,7 +30,7 @@
 
   programs.noctalia = {
     enable = true;
-    systemd.enable = true;
+    systemd.enable = false;
     settings = {
       accessibility.ui_scale = 1.0;
       shell = {
@@ -103,6 +103,9 @@
     direnv
     lazydocker
     lazygit
+    bitwarden-cli
+    vscode
+    mise
   ];
 
   programs.direnv = {

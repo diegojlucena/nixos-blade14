@@ -46,6 +46,7 @@
     NIXOS_OZONE_WL = "1";
     MOZ_ENABLE_WAYLAND = "1";
     ELECTRON_OZONE_PLATFORM_HINT = "auto";
+    GTK_IM_MODULE= "simple";
   };
 
   environment.systemPackages = with pkgs; [

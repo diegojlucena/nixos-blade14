@@ -3,8 +3,8 @@
 let
   # Run `lspci -D -d ::03xx` in the NixOS live environment and replace both
   # nulls. See README.md for the hexadecimal-to-decimal conversion.
-  amdgpuBusId = PCI:101@0:0:0"; # Example only: "PCI:101@0:0:0"
-  nvidiaBusId = PCI:1@0:0:0; # Example only: "PCI:1@0:0:0"
+  amdgpuBusId = "PCI:101@0:0:0"; # Example only: "PCI:101@0:0:0"
+  nvidiaBusId = "PCI:1@0:0:0"; # Example only: "PCI:1@0:0:0"
   primeConfigured = amdgpuBusId != null && nvidiaBusId != null;
 in
 {
@@ -27,6 +27,7 @@ in
       # states that can make this model disappear under Linux.
       "pcie_aspm=off"
       "pcie_port_pm=off"
+      "nvme_core.default_ps_max_latency_us=0"
     ];
     loader = {
       systemd-boot.enable = true;
